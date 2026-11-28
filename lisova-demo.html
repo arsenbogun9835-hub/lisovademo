@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lisova Beauty Republic — лазерна епіляція та косметологія у Броварах</title>
+<meta name="description" content="Лазерна епіляція, косметологія, ін'єкційні та апаратні процедури у Броварах. Рейтинг 9.9 з 103 відгуків. вул. Київська, 247.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --forest:#2f4a3a; --forest-d:#1f3328; --sage:#8fa891; --sage-l:#dfe8dc;
+    --cream:#f8f5ef; --sand:#efe8dc; --gold:#b8935a; --ink:#1d2420; --muted:#5f6b63;
+    --r:18px; --shadow:0 18px 50px -20px rgba(31,51,40,.35);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Manrope',system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+  h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:600;line-height:1.1;color:var(--forest-d)}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:15px 28px;border-radius:100px;font-weight:600;font-size:15px;cursor:pointer;border:0;transition:transform .25s,box-shadow .25s,background .25s}
+  .btn-primary{background:var(--forest);color:#fff;box-shadow:0 10px 30px -10px rgba(47,74,58,.6)}
+  .btn-primary:hover{background:var(--forest-d);transform:translateY(-2px)}
+  .btn-ghost{background:transparent;color:var(--forest);border:1.5px solid var(--forest)}
+  .btn-ghost:hover{background:var(--forest);color:#fff}
+  .eyebrow{display:inline-block;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:14px}
+  section{padding:96px 0}
+  .sec-head{max-width:640px;margin-bottom:48px}
+  .sec-head h2{font-size:clamp(34px,4.5vw,50px)}
+  .sec-head p{color:var(--muted);margin-top:14px}
+
+  /* header */
+  header{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,box-shadow .3s}
+  header.scrolled{background:rgba(248,245,239,.92);backdrop-filter:blur(12px);box-shadow:0 1px 0 rgba(0,0,0,.06)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:76px}
+  .logo{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:600;color:var(--forest-d);display:flex;align-items:center;gap:10px}
+  .logo svg{width:30px;height:30px}
+  .logo small{display:block;font-family:'Manrope';font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  .menu{display:flex;gap:30px;font-size:14px;font-weight:500}
+  .menu a{position:relative}
+  .menu a::after{content:'';position:absolute;left:0;bottom:-4px;width:0;height:1.5px;background:var(--gold);transition:width .3s}
+  .menu a:hover::after{width:100%}
+  .nav .btn{padding:11px 22px;font-size:14px}
+
+  /* hero */
+  .hero{min-height:100vh;display:flex;align-items:center;padding:120px 0 80px;position:relative;overflow:hidden}
+  .hero::before{content:'';position:absolute;width:620px;height:620px;border-radius:50%;background:radial-gradient(circle,var(--sage-l),transparent 70%);top:-120px;right:-160px;z-index:-1}
+  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center}
+  .hero h1{font-size:clamp(44px,6.2vw,78px)}
+  .hero h1 em{font-style:italic;color:var(--gold)}
+  .hero p.lead{font-size:18px;color:var(--muted);margin:22px 0 34px;max-width:520px}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+  .hero-trust{display:flex;gap:34px;margin-top:46px;flex-wrap:wrap}
+  .hero-trust div strong{display:block;font-family:'Cormorant Garamond';font-size:38px;color:var(--forest);line-height:1}
+  .hero-trust div span{font-size:13px;color:var(--muted)}
+  .hero-visual{position:relative;aspect-ratio:4/5;border-radius:220px 220px var(--r) var(--r);background:linear-gradient(160deg,var(--forest) 0%,#4d6b58 55%,var(--sage) 100%);box-shadow:var(--shadow);overflow:hidden}
+  .hero-visual .leaf{position:absolute;opacity:.18;animation:sway 9s ease-in-out infinite}
+  .hero-visual .leaf.l1{width:70%;top:8%;left:-10%}
+  .hero-visual .leaf.l2{width:55%;bottom:-6%;right:-12%;animation-delay:-4s;transform:rotate(160deg)}
+  .hero-visual .center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;padding:30px}
+  .hero-visual .center .big{font-family:'Cormorant Garamond';font-size:110px;line-height:1}
+  .hero-visual .center .stars{color:#e8c98f;letter-spacing:4px;font-size:20px;margin:6px 0}
+  .float-card{position:absolute;background:#fff;border-radius:14px;padding:14px 18px;box-shadow:var(--shadow);font-size:13px;display:flex;align-items:center;gap:12px;animation:float 6s ease-in-out infinite}
+  .float-card b{display:block;font-size:14px;color:var(--forest-d)}
+  .float-card .ic{width:38px;height:38px;border-radius:50%;background:var(--sage-l);display:grid;place-items:center;font-size:18px}
+  .fc1{left:-40px;top:18%}
+  .fc2{right:-30px;bottom:14%;animation-delay:-3s}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+  @keyframes sway{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+
+  /* marquee brands */
+  .brands{padding:28px 0;background:var(--forest);color:#e9efe7;overflow:hidden}
+  .marquee{display:flex;gap:60px;white-space:nowrap;animation:scroll 28s linear infinite;width:max-content}
+  .marquee span{font-family:'Cormorant Garamond';font-size:26px;font-style:italic;opacity:.85}
+  .marquee span::before{content:'✦';font-style:normal;font-size:14px;color:var(--gold);margin-right:60px}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+
+  /* directions */
+  .dirs{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  .dir{background:#fff;border-radius:var(--r);padding:32px 26px;transition:transform .35s,box-shadow .35s;border:1px solid rgba(47,74,58,.07);cursor:pointer}
+  .dir:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+  .dir .ico{width:54px;height:54px;border-radius:16px;background:var(--sage-l);display:grid;place-items:center;margin-bottom:22px;transition:background .3s}
+  .dir:hover .ico{background:var(--forest)}
+  .dir:hover .ico svg{stroke:#fff}
+  .dir svg{width:26px;height:26px;stroke:var(--forest);fill:none;stroke-width:1.6;transition:stroke .3s}
+  .dir h3{font-size:25px;margin-bottom:8px}
+  .dir p{font-size:14px;color:var(--muted)}
+  .dir .from{margin-top:18px;font-size:13px;font-weight:600;color:var(--gold)}
+
+  /* prices */
+  #prices{background:var(--sand)}
+  .tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:30px}
+  .tab{padding:11px 20px;border-radius:100px;border:1.5px solid rgba(47,74,58,.2);background:transparent;font:inherit;font-size:14px;font-weight:600;color:var(--forest);cursor:pointer;transition:all .25s}
+  .tab:hover{border-color:var(--forest)}
+  .tab.active{background:var(--forest);color:#fff;border-color:var(--forest)}
+  .price-box{background:#fff;border-radius:var(--r);padding:12px 34px;box-shadow:0 10px 40px -25px rgba(0,0,0,.25)}
+  .price-list{columns:2;column-gap:56px}
+  .row{display:flex;align-items:baseline;gap:10px;padding:14px 0;border-bottom:1px dashed rgba(47,74,58,.15);break-inside:avoid;animation:fadeUp .45s both}
+  .row .n{font-weight:500}
+  .row .d{font-size:12px;color:var(--muted);white-space:nowrap}
+  .row .dots{flex:1}
+  .row .p{font-weight:700;color:var(--forest);white-space:nowrap}
+  .price-note{font-size:13px;color:var(--muted);margin-top:18px}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+  /* why */
+  .why-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+  .why-list{display:grid;gap:22px}
+  .why-item{display:flex;gap:18px}
+  .why-item .num{flex:none;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--gold);display:grid;place-items:center;font-family:'Cormorant Garamond';font-size:20px;color:var(--gold)}
+  .why-item h4{font-size:17px;margin-bottom:4px}
+  .why-item p{font-size:14px;color:var(--muted)}
+  .why-photo{aspect-ratio:1;border-radius:var(--r);background:linear-gradient(135deg,var(--sage-l),var(--sand));position:relative;overflow:hidden;box-shadow:var(--shadow)}
+  .why-photo img{width:100%;height:100%;object-fit:cover}
+  .why-photo .badge{position:absolute;left:24px;bottom:24px;background:rgba(255,255,255,.95);padding:16px 20px;border-radius:14px}
+  .why-photo .badge b{font-family:'Cormorant Garamond';font-size:30px;color:var(--forest);display:block;line-height:1}
+  .why-photo .badge span{font-size:12px;color:var(--muted)}
+
+  /* reviews */
+  #reviews{background:var(--forest-d);color:#e9efe7}
+  #reviews h2{color:#fff}
+  #reviews .sec-head p{color:#b9c7bb}
+  .rating-big{display:flex;align-items:center;gap:20px;margin-bottom:40px}
+  .rating-big .score{font-family:'Cormorant Garamond';font-size:84px;line-height:1;color:#fff}
+  .rating-big .stars{color:var(--gold);font-size:22px;letter-spacing:3px}
+  .rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .rev{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:var(--r);padding:30px;transition:background .3s,transform .3s}
+  .rev:hover{background:rgba(255,255,255,.1);transform:translateY(-4px)}
+  .rev .q{font-family:'Cormorant Garamond';font-size:60px;line-height:.5;color:var(--gold);height:26px}
+  .rev p{font-size:15px;margin:10px 0 22px}
+  .rev .who{display:flex;align-items:center;gap:12px;font-size:14px}
+  .rev .av{width:40px;height:40px;border-radius:50%;background:var(--sage);display:grid;place-items:center;font-weight:700;color:var(--forest-d)}
+  .rev .who small{display:block;color:#9fb0a3;font-size:12px}
+
+  /* gift */
+  .gift{background:linear-gradient(120deg,var(--gold),#cfae78);border-radius:28px;padding:56px;display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center;color:#fff;position:relative;overflow:hidden}
+  .gift h2{color:#fff;font-size:clamp(32px,4vw,46px)}
+  .gift p{margin:14px 0 26px;opacity:.95}
+  .gift .btn{background:#fff;color:var(--forest-d)}
+  .gift .card{aspect-ratio:1.6;border-radius:18px;background:var(--forest);padding:26px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 30px 60px -25px rgba(0,0,0,.5);transform:rotate(-5deg);transition:transform .5s}
+  .gift:hover .card{transform:rotate(0) scale(1.03)}
+  .gift .card .t{font-family:'Cormorant Garamond';font-size:28px}
+  .gift .card .s{font-size:11px;letter-spacing:.2em;text-transform:uppercase;opacity:.7}
+
+  /* contacts / booking */
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+  .info,.form{background:#fff;border-radius:var(--r);padding:38px;border:1px solid rgba(47,74,58,.07)}
+  .info-row{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid rgba(47,74,58,.08)}
+  .info-row:last-of-type{border:0}
+  .info-row .ic{flex:none;width:42px;height:42px;border-radius:12px;background:var(--sage-l);display:grid;place-items:center}
+  .info-row svg{width:20px;height:20px;stroke:var(--forest);fill:none;stroke-width:1.8}
+  .info-row small{color:var(--muted);font-size:12px;display:block}
+  .info-row b{font-weight:600}
+  .map{margin-top:20px;border-radius:14px;overflow:hidden;height:220px;background:var(--sand)}
+  .map iframe{width:100%;height:100%;border:0;filter:grayscale(.3)}
+  .form h3{font-size:32px;margin-bottom:6px}
+  .form > p{color:var(--muted);font-size:14px;margin-bottom:24px}
+  .field{margin-bottom:16px}
+  .field label{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+  .field input,.field select{width:100%;padding:14px 16px;border-radius:12px;border:1.5px solid rgba(47,74,58,.15);font:inherit;font-size:15px;background:var(--cream);transition:border .25s,background .25s}
+  .field input:focus,.field select:focus{outline:0;border-color:var(--forest);background:#fff}
+  .form .btn{width:100%;justify-content:center;margin-top:6px}
+  .form .ok{display:none;text-align:center;padding:40px 0}
+  .form .ok .ch{width:70px;height:70px;border-radius:50%;background:var(--sage-l);display:grid;place-items:center;margin:0 auto 18px;font-size:32px;color:var(--forest);animation:pop .5s}
+  @keyframes pop{0%{transform:scale(0)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+  .privacy{font-size:12px;color:var(--muted);margin-top:12px;text-align:center}
+
+  footer{background:var(--forest-d);color:#9fb0a3;padding:40px 0;font-size:13px}
+  footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  footer .logo{color:#fff}
+
+  .mobile-cta{display:none}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s ease}
+  .reveal.in{opacity:1;transform:none}
+  .d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+
+  @media (max-width:960px){
+    .menu{display:none}
+    .hero-grid,.why-grid,.contact-grid,.gift{grid-template-columns:1fr}
+    .hero-visual{max-width:420px;margin:0 auto;width:100%}
+    .fc1{left:-10px}.fc2{right:-10px}
+    .dirs{grid-template-columns:1fr 1fr}
+    .rev-grid{grid-template-columns:1fr}
+    .price-list{columns:1}
+    .gift{padding:38px}
+    section{padding:72px 0}
+  }
+  @media (max-width:560px){
+    .dirs{grid-template-columns:1fr}
+    .nav .btn{display:none}
+    .price-box{padding:8px 20px}
+    .info,.form{padding:26px}
+    .mobile-cta{display:flex;position:fixed;left:16px;right:16px;bottom:16px;z-index:60;justify-content:center;box-shadow:0 14px 30px -10px rgba(0,0,0,.4)}
+    footer{padding-bottom:100px}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header id="hdr">
+  <div class="wrap nav">
+    <a href="#" class="logo">
+      <svg viewBox="0 0 32 32" fill="none" stroke="#2f4a3a" stroke-width="1.6"><path d="M16 29V12"/><path d="M16 12C16 6 21 3 27 3c0 6-4 10-11 9z"/><path d="M16 18c0-5-4-8-10-8 0 5 4 9 10 8z"/></svg>
+      <span>Lisova<small>Beauty Republic</small></span>
+    </a>
+    <nav class="menu">
+      <a href="#services">Послуги</a>
+      <a href="#prices">Ціни</a>
+      <a href="#why">Про нас</a>
+      <a href="#reviews">Відгуки</a>
+      <a href="#contacts">Контакти</a>
+    </nav>
+    <a href="#booking" class="btn btn-primary">Записатися</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow reveal">Бровари · вул. Київська, 247</span>
+      <h1 class="reveal d1">Гладка шкіра<br>та <em>сяйво</em> обличчя —<br>без компромісів</h1>
+      <p class="lead reveal d2">Лазерна епіляція, косметологія обличчя й тіла, ін'єкційні та апаратні процедури. Професійна косметика та уважне ставлення до кожного гостя.</p>
+      <div class="hero-cta reveal d3">
+        <a href="#booking" class="btn btn-primary">Записатися онлайн →</a>
+        <a href="#prices" class="btn btn-ghost">Дивитися ціни</a>
+      </div>
+      <div class="hero-trust reveal d3">
+        <div><strong data-count="9.9">0</strong><span>рейтинг на Barb.ua</span></div>
+        <div><strong data-count="103">0</strong><span>відгуки клієнтів</span></div>
+        <div><strong data-count="90">0</strong><span>+ послуг у прайсі</span></div>
+      </div>
+    </div>
+    <div class="reveal d2" style="position:relative">
+      <div class="hero-visual">
+        <svg class="leaf l1" viewBox="0 0 100 100" fill="#fff"><path d="M50 95C20 70 10 40 50 5c40 35 30 65 0 90z"/></svg>
+        <svg class="leaf l2" viewBox="0 0 100 100" fill="#fff"><path d="M50 95C20 70 10 40 50 5c40 35 30 65 0 90z"/></svg>
+        <div class="center">
+          <div class="big">9.9</div>
+          <div class="stars">★★★★★</div>
+          <div style="opacity:.85;font-size:14px">середня оцінка<br>103 відгуків</div>
+        </div>
+      </div>
+      <div class="float-card fc1"><div class="ic">✦</div><div><b>Лазерна епіляція</b>від 200 ₴ за зону</div></div>
+      <div class="float-card fc2"><div class="ic">🕊</div><div><b>Щодня</b>Пн–Сб 9–20, Нд 10–18</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- BRANDS -->
+<div class="brands" aria-label="Косметика, з якою ми працюємо">
+  <div class="marquee">
+    <span>Onmacabim</span><span>ItalWax</span><span>Gloria</span><span>Pelart Laboratory</span><span>Envista Lab</span><span>Pandhy's</span><span>Anna Logor</span>
+    <span>Onmacabim</span><span>ItalWax</span><span>Gloria</span><span>Pelart Laboratory</span><span>Envista Lab</span><span>Pandhy's</span><span>Anna Logor</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Напрямки</span>
+      <h2>Все для краси — в одному місці</h2>
+      <p>Від швидкої процедури в обідню перерву до комплексного догляду. Підберемо програму під ваш тип шкіри та задачу.</p>
+    </div>
+    <div class="dirs">
+      <div class="dir reveal" data-go="laser-w">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 2v6M12 16v6M4.9 4.9l4.2 4.2M14.9 14.9l4.2 4.2M2 12h6M16 12h6"/><circle cx="12" cy="12" r="2.5"/></svg></div>
+        <h3>Лазерна епіляція</h3><p>Для жінок і чоловіків. Понад 40 зон — від міжбрів'я до повних ніг.</p><div class="from">від 200 ₴ →</div>
+      </div>
+      <div class="dir reveal d1" data-go="face">
+        <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="11" r="8"/><path d="M9 10h.01M15 10h.01M9 14.5c1.7 1.3 4.3 1.3 6 0"/></svg></div>
+        <h3>Косметологія обличчя</h3><p>Чистки, масажі, RF-ліфтинг, мезотерапія, біоревіталізація.</p><div class="from">від 400 ₴ →</div>
+      </div>
+      <div class="dir reveal d2" data-go="body">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3c3 3 3 6 0 9s-3 6 0 9"/><path d="M7 6c2 2 2 4 0 6s-2 4 0 6M17 6c-2 2-2 4 0 6s2 4 0 6"/></svg></div>
+        <h3>Корекція фігури</h3><p>Вакуумно-роликовий масаж, кавітація, пресотерапія.</p><div class="from">від 500 ₴ →</div>
+      </div>
+      <div class="dir reveal d3" data-go="wax-w">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3c-4 5-6 8-6 11a6 6 0 0 0 12 0c0-3-2-6-6-11z"/></svg></div>
+        <h3>Воск і шугаринг</h3><p>Делікатна депіляція на професійних матеріалах ItalWax.</p><div class="from">від 350 ₴ →</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICES -->
+<section id="prices">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Прозорі ціни</span>
+      <h2>Прайс без сюрпризів</h2>
+      <p>Ціна та тривалість кожної процедури — заздалегідь. Остаточну вартість ін'єкційних процедур підтверджує косметолог на консультації.</p>
+    </div>
+    <div class="tabs reveal" id="tabs"></div>
+    <div class="price-box reveal"><div class="price-list" id="plist"></div></div>
+    <p class="price-note">Ціни взяті з профілю салону на Barb.ua і можуть змінюватися — актуальні уточнюйте при записі.</p>
+  </div>
+</section>
+
+<!-- WHY -->
+<section id="why">
+  <div class="wrap why-grid">
+    <div class="why-photo reveal">
+      <img src="https://barb.ua/uploads/2020_/03/06/351002/c/card_salon.jpg" alt="Салон Lisova Beauty Republic" onerror="this.remove()">
+      <div class="badge"><b>з 2020</b><span>піклуємося про красу Броварів</span></div>
+    </div>
+    <div>
+      <div class="sec-head reveal" style="margin-bottom:32px">
+        <span class="eyebrow">Чому обирають нас</span>
+        <h2>Довіра, яку видно у відгуках</h2>
+      </div>
+      <div class="why-list">
+        <div class="why-item reveal"><div class="num">1</div><div><h4>Рейтинг 9.9 з 10</h4><p>103 реальні відгуки клієнтів на незалежній платформі Barb.ua.</p></div></div>
+        <div class="why-item reveal d1"><div class="num">2</div><div><h4>Професійна косметика</h4><p>Працюємо з Onmacabim, Pelart Laboratory, Gloria, ItalWax та іншими перевіреними брендами.</p></div></div>
+        <div class="why-item reveal d2"><div class="num">3</div><div><h4>Прозорий прайс</h4><p>Понад 90 послуг з чіткими цінами та тривалістю — ви знаєте все заздалегідь.</p></div></div>
+        <div class="why-item reveal d3"><div class="num">4</div><div><h4>Зручний графік</h4><p>Працюємо щодня, навіть у неділю. Легко знайти час до чи після роботи.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Відгуки</span>
+      <h2>Що кажуть наші гості</h2>
+      <p>Відгуки з профілю салону на Barb.ua</p>
+    </div>
+    <div class="rating-big reveal">
+      <div class="score">9.9</div>
+      <div><div class="stars">★★★★★</div><div style="font-size:14px;color:#b9c7bb">на основі 103 відгуків</div></div>
+    </div>
+    <div class="rev-grid">
+      <div class="rev reveal"><div class="q">“</div><p>Найкращий салон у Броварах для лазерної епіляції та косметології — щиро рекомендую.</p><div class="who"><div class="av">А</div><div>Анастасія Б.<small>червень 2025</small></div></div></div>
+      <div class="rev reveal d1"><div class="q">“</div><p>Робила догляд обличчя перед важливою подією: пілінг і маски. Повертаюся вже не вперше — результат завжди відповідає очікуванням.</p><div class="who"><div class="av">Н</div><div>Ніна<small>квітень 2021</small></div></div></div>
+      <div class="rev reveal d2"><div class="q">“</div><p>Дуже сподобалось. Привітний персонал, якісні послуги, доступна ціна.</p><div class="who"><div class="av">І</div><div>Ірина<small>квітень 2021</small></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- GIFT -->
+<section>
+  <div class="wrap">
+    <div class="gift reveal">
+      <div>
+        <span class="eyebrow" style="color:#fff;opacity:.85">Подарунковий сертифікат</span>
+        <h2>Подаруйте турботу про себе</h2>
+        <p>Сертифікат на будь-яку суму або процедуру — ідеальний подарунок для мами, подруги чи коханої.</p>
+        <a href="#booking" class="btn">Замовити сертифікат</a>
+      </div>
+      <div class="card"><div class="s">Gift certificate</div><div class="t">Lisova<br>Beauty Republic</div><div class="s">Бровари</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTS + BOOKING -->
+<section id="contacts">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Контакти</span>
+      <h2>Чекаємо на вас</h2>
+    </div>
+    <div class="contact-grid">
+      <div class="info reveal">
+        <div class="info-row"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></div><div><small>Адреса</small><b>м. Бровари, вул. Київська, 247</b></div></div>
+        <div class="info-row"><div class="ic"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></div><div><small>Телефон</small><b>+38 (096) 346-XX-XX</b></div></div>
+        <div class="info-row"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div><small>Графік роботи</small><b>Пн–Сб: 09:00–20:00<br>Нд: 10:00–18:00</b></div></div>
+        <div class="info-row"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg></div><div><small>Instagram</small><b><a href="https://www.instagram.com/lisova_epil/" target="_blank" rel="noopener">@lisova_epil</a></b></div></div>
+        <div class="map"><iframe loading="lazy" title="Карта" src="https://maps.google.com/maps?q=%D0%91%D1%80%D0%BE%D0%B2%D0%B0%D1%80%D0%B8%2C%20%D0%9A%D0%B8%D1%97%D0%B2%D1%81%D1%8C%D0%BA%D0%B0%20247&z=16&output=embed"></iframe></div>
+      </div>
+
+      <div class="form reveal d1" id="booking">
+        <div id="fwrap">
+          <h3>Онлайн-запис</h3>
+          <p>Залиште заявку — адміністратор зателефонує, щоб підібрати зручний час.</p>
+          <form id="bf">
+            <div class="field"><label for="nm">Ваше ім'я</label><input id="nm" required placeholder="Олена"></div>
+            <div class="field"><label for="ph">Телефон</label><input id="ph" type="tel" required placeholder="+38 (0__) ___-__-__"></div>
+            <div class="field"><label for="sv">Послуга</label>
+              <select id="sv"><option>Лазерна епіляція</option><option>Косметологія обличчя</option><option>Ін'єкційні процедури</option><option>Корекція фігури</option><option>Воск / шугаринг</option><option>Подарунковий сертифікат</option><option>Потрібна консультація</option></select>
+            </div>
+            <button class="btn btn-primary" type="submit">Надіслати заявку</button>
+            <p class="privacy">Демо-форма: дані нікуди не надсилаються.</p>
+          </form>
+        </div>
+        <div class="ok" id="ok"><div class="ch">✓</div><h3>Дякуємо!</h3><p style="color:var(--muted)">Ми зателефонуємо вам найближчим часом.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a href="#" class="logo">Lisova Beauty Republic</a>
+    <div>Бровари, вул. Київська, 247 · Пн–Сб 9–20, Нд 10–18</div>
+    <div>Демо-концепт сайту</div>
+  </div>
+</footer>
+
+<a href="#booking" class="btn btn-primary mobile-cta">Записатися онлайн</a>
+
+<script>
+const P = {
+  "face": ["Обличчя", [
+    ["Ультразвукова чистка обличчя","880","40 хв"],["Комбінована чистка обличчя","2000","90 хв"],["Атравматична чистка обличчя","1800","105 хв"],["Чистка обличчя Holy Land","1800","60 хв"],
+    ["Класичний масаж обличчя","950","45 хв"],["Антивіковий масаж обличчя","950","60 хв"],["Вакуумний масаж обличчя","1250","60 хв"],["Міофасціальний масаж обличчя","1200",""],
+    ["Вакуумний RF-ліфтинг + ІЧ-терапія","1250","60 хв"],["RF-ліфтинг обличчя","1450","60 хв"],["Мікроструми обличчя","від 750",""],
+    ["Безін'єкційна мезотерапія","1080","60 хв"],["Карбокситерапія обличчя","1100","60 хв"],["Мезотерапія обличчя","2200","60 хв"],["Мезотерапія зони навколо очей","2500",""],
+    ["Мікронідлінг","1700","60 хв"],["Біоревіталізація обличчя","від 4500","60 хв"],["Збільшення губ","від 5000","60 хв"],
+    ["Видалення мілій","400","15 хв"],["Видалення папілом","400","15 хв"]]],
+  "body": ["Тіло", [
+    ["Вакуумно-роликовий масаж тіла","500","60 хв"],["Кавітація тіла","650","20 хв"],["Пресотерапія","550","45 хв"],
+    ["Чистка та пілінг тіла","2800","105 хв"],["Чистка спини","2000","105 хв"]]],
+  "laser-w": ["Лазер · жінки", [
+    ["Міжбрів'я","200","15 хв"],["Верхня губа","275","15 хв"],["Скроні","275","15 хв"],["Коліна","300","10 хв"],["Кисті рук","330","15 хв"],["Підборіддя","400","15 хв"],
+    ["Ареоли","400","10 хв"],["Біла лінія живота","400","10 хв"],["Шия та потилиця","від 400","20 хв"],["Щоки","475","15 хв"],["Пахви","550","15 хв"],["Декольте","550","20 хв"],
+    ["Плечі","650","20 хв"],["Поперек","700","15 хв"],["Груди","720","15 хв"],["Бікіні","850","15 хв"],["Руки до ліктя","850","15 хв"],["Сідниці","850","15 хв"],
+    ["Обличчя повністю","950","30 хв"],["Гомілки","від 950","20 хв"],["Руки повністю","1100","25 хв"],["Стегна","1200","20 хв"],["Глибоке бікіні","1250","20 хв"],["Спина","1300","30 хв"],["Ноги повністю","2000","30 хв"]]],
+  "laser-m": ["Лазер · чоловіки", [
+    ["Борода","295","15 хв"],["Верхня губа (вуса)","350","15 хв"],["Шия та потилиця","від 450","15 хв"],["Кисті рук","500","15 хв"],["Міжсідничка","620","20 хв"],["Плечі","650","30 хв"],
+    ["Пахви","650","20 хв"],["Поперек","750","30 хв"],["Лобок","775","20 хв"],["Груди","900","30 хв"],["Руки до ліктя","900","20 хв"],["Сідниці","950","30 хв"],["Живіт","950","30 хв"],
+    ["Ноги до колін","1035","30 хв"],["Обличчя","1100","40 хв"],["Руки","1400","30 хв"],["Пах","1600","45 хв"],["Спина","2000","40 хв"],["Ноги повністю","2500","45 хв"]]],
+  "wax-w": ["Воск / шугаринг", [
+    ["Верхня губа","350","15 хв"],["Пахви","350","20 хв"],["Бікіні","400","30 хв"],["Живіт","500","30 хв"],["Сідниці","500","15 хв"],["Руки до ліктя","650","30 хв"],
+    ["Ноги до колін","700","40 хв"],["Спина","700","40 хв"],["Руки повністю","750","40 хв"],["Глибоке бікіні","850","30 хв"],["Ноги повністю","900","50 хв"]]],
+  "wax-m": ["Воск · чоловіки", [
+    ["Борода","350","40 хв"],["Пахви","500","20 хв"],["Неглибоке бікіні","700","30 хв"],["Сідниці","700","30 хв"],["Глибоке бікіні","1200","45 хв"]]]
+};
+const tabs = document.getElementById('tabs'), list = document.getElementById('plist');
+function show(key){
+  [...tabs.children].forEach(b=>b.classList.toggle('active',b.dataset.k===key));
+  list.innerHTML = P[key][1].map((r,i)=>`<div class="row" style="animation-delay:${i*25}ms"><span class="n">${r[0]}</span>${r[2]?`<span class="d">· ${r[2]}</span>`:''}<span class="dots"></span><span class="p">${r[1]} ₴</span></div>`).join('');
+}
+Object.keys(P).forEach(k=>{const b=document.createElement('button');b.className='tab';b.dataset.k=k;b.textContent=P[k][0];b.onclick=()=>show(k);tabs.appendChild(b)});
+show('laser-w');
+document.querySelectorAll('.dir').forEach(d=>d.onclick=()=>{show(d.dataset.go);document.getElementById('prices').scrollIntoView()});
+
+// header
+const hdr=document.getElementById('hdr');
+addEventListener('scroll',()=>hdr.classList.toggle('scrolled',scrollY>20));
+
+// reveal + counters
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+document.querySelectorAll('[data-count]').forEach(el=>{
+  const t=parseFloat(el.dataset.count),dec=t%1?1:0,plus=el.dataset.count==='90'?'+':'';let s=null;
+  const step=ts=>{s=s||ts;const p=Math.min((ts-s)/1600,1),v=t*(1-Math.pow(1-p,3));el.textContent=v.toFixed(dec)+(p===1?plus:'');if(p<1)requestAnimationFrame(step)};
+  setTimeout(()=>requestAnimationFrame(step),500);
+});
+
+// demo form
+document.getElementById('bf').onsubmit=e=>{e.preventDefault();document.getElementById('fwrap').style.display='none';document.getElementById('ok').style.display='block'};
+</script>
+</body>
+</html>
